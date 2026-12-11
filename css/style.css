@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Gauri's — Luxury Beauty & Salon Stylesheet
+   Soma's Unisex Saloon (Rahuri) — Luxury Beauty & Salon Stylesheet
    Palette:
      Primary Background:   #F5E6DF (Soft Nude Beige)
      Secondary Background: #FFFFFF (Pure White)
@@ -156,6 +156,8 @@ img {
 
 /* ---------- Luxury Buttons ---------- */
 .btn-rose {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(135deg, var(--accent-primary), #A4675D);
     color: var(--text-light);
     border: none;
@@ -166,6 +168,22 @@ img {
     border-radius: 50px;
     box-shadow: 0 8px 22px rgba(183, 123, 112, 0.32);
     transition: var(--transition);
+}
+
+.btn-rose::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+}
+
+.btn-rose:hover::after {
+    left: 140%;
 }
 
 .btn-rose:hover,
@@ -669,6 +687,22 @@ img {
     transform: scale(1.08);
 }
 
+.service-cat-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(84, 43, 54, 0.86);
+    backdrop-filter: blur(8px);
+    color: var(--text-light);
+    padding: 0.28rem 0.85rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(216, 166, 154, 0.45);
+}
+
 .service-price-pill {
     position: absolute;
     bottom: 1rem;
@@ -681,6 +715,89 @@ img {
     font-size: 0.82rem;
     font-weight: 600;
     box-shadow: 0 4px 15px rgba(41, 33, 36, 0.14);
+}
+
+/* ---------- Luxury Marquee Strip ---------- */
+.luxury-marquee-bar {
+    background: var(--dark-burgundy);
+    border-top: 1px solid rgba(197, 164, 109, 0.35);
+    border-bottom: 1px solid rgba(197, 164, 109, 0.35);
+    padding: 0.95rem 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 32s linear infinite;
+}
+
+.luxury-marquee-bar:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-group {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    padding-right: 2.25rem;
+}
+
+.marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--bg-primary);
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.marquee-diamond {
+    color: var(--accent-gold);
+    font-size: 0.75rem;
+}
+
+@keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* ---------- Service Filter Pills ---------- */
+.service-filter-btn {
+    border: 1px solid var(--border-soft);
+    background: var(--bg-secondary);
+    color: var(--text-charcoal);
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.service-filter-btn:hover,
+.service-filter-btn.active {
+    background: var(--dark-burgundy);
+    color: var(--text-light);
+    border-color: var(--dark-burgundy);
+    box-shadow: 0 6px 18px rgba(84, 43, 54, 0.22);
+}
+
+/* ---------- Partner Highlight Pill ---------- */
+.partner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: linear-gradient(135deg, rgba(197, 164, 109, 0.16), rgba(183, 123, 112, 0.16));
+    border: 1px solid rgba(197, 164, 109, 0.45);
+    color: var(--dark-burgundy);
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
 }
 
 .service-card-body {

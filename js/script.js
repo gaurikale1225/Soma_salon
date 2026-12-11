@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Gauri's — Interactive Scripts
+   Soma's Unisex Saloon (Rahuri) — Interactive Scripts
    Libraries: Bootstrap 5, AOS, GSAP (with ScrollTrigger), SweetAlert2
    ========================================================================== */
 
@@ -202,6 +202,28 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    /* ---------- 7b. Service Category Filters ---------- */
+    const serviceFilterBtns = document.querySelectorAll('.service-filter-btn');
+    const serviceItemCols = document.querySelectorAll('.service-item-col');
+
+    serviceFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.serviceFilter || 'all';
+            serviceFilterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            serviceItemCols.forEach(col => {
+                const cat = col.dataset.serviceCategory || '';
+                const show = filter === 'all' || cat === filter;
+                col.classList.toggle('d-none', !show);
+            });
+
+            if (typeof AOS !== 'undefined') {
+                AOS.refresh();
+            }
+        });
+    });
+
     /* ---------- 8. Gallery Filter & Interactive Lightbox ---------- */
     const filterButtons = document.querySelectorAll('.gallery-filter-btn');
     const galleryItems = Array.from(document.querySelectorAll('.gallery-item-col'));
@@ -319,19 +341,33 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const notes = document.getElementById('bookingMessage')?.value.trim() || '';
+            const waText = encodeURIComponent(
+                `Hello Soma's Unisex Saloon (Rahuri), I'd like to book an appointment:\n` +
+                `Name: ${fullName}\n` +
+                `Mobile: ${mobile}\n` +
+                `Service: ${service}\n` +
+                `Date: ${date} at ${time}` +
+                (notes ? `\nNotes: ${notes}` : '')
+            );
+            const waUrl = `https://wa.me/919923555184?text=${waText}`;
+
             if (typeof Swal !== 'undefined') {
                 Swal.fire({
                     icon: 'success',
-                    title: 'Appointment Request Confirmed',
+                    title: 'Appointment Request Received',
                     html: `
                         <p class="mb-2">Thank you, <strong>${escapeHtml(fullName)}</strong>!</p>
-                        <p class="small text-muted mb-0">
+                        <p class="small text-muted mb-3">
                             Your request for <strong>${escapeHtml(service)}</strong> on
                             <strong>${escapeHtml(date)}</strong> at <strong>${escapeHtml(time)}</strong>
-                            has been received. Our concierge will confirm via SMS &amp; email shortly.
+                            at Soma's Unisex Saloon, Rahuri has been logged.
                         </p>
+                        <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-rose btn-sm">
+                            <i class="bi bi-whatsapp me-1"></i> Send Instantly on WhatsApp
+                        </a>
                     `,
-                    confirmButtonText: 'Wonderful',
+                    confirmButtonText: 'Done',
                     confirmButtonColor: '#542B36'
                 });
             }
@@ -365,8 +401,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (typeof Swal !== 'undefined') {
                 Swal.fire({
                     icon: 'success',
-                    title: "Welcome to Gauri's",
-                    text: 'You are now subscribed to our seasonal beauty edits and private offers.',
+                    title: "Welcome to Soma's Unisex Saloon",
+                    text: 'You are now subscribed to our Rahuri seasonal beauty edits and private member offers.',
                     confirmButtonColor: '#542B36'
                 });
             }
